@@ -1,0 +1,237 @@
+# LLM Mastery
+
+A self-paced curriculum for going from "uses LLMs" to "builds, tweaks, tunes, and serves LLMs" — designed around this machine (RTX 5070 Ti, 16 GB VRAM, Ubuntu 26.04) and the tooling already installed on it.
+
+**Why 16 GB is ideal for learning:** big enough to fine-tune 4B-8B models and serve real traffic; small enough that you must actually understand quantization, KV caches, and memory budgets instead of hiding behind scale.
+
+**The meta-strategy:** every phase ends in a *public artifact* (repo, benchmark writeup, fine-tuned model on Hugging Face). Public artifacts are the résumé in this field.
+
+---
+
+## Local Lab (already installed)
+
+| Stack | Location | Purpose |
+|---|---|---|
+| Ollama | system service, `localhost:11434` | Fastest path to running models; OpenAI-compatible API |
+| llama.cpp | `~/source/llama.cpp` (built from source, CUDA sm_120) | Read-the-source learning; quantization; benchmarking |
+| Modular MAX + Mojo | `~/source/max-playground` (`pixi run max ...`) | Modern serving stack; custom GPU kernels in Mojo |
+| CUDA toolkit | `/usr/local/cuda-13.1` (nvcc on PATH via `/usr/local/cuda-13.1/bin`) | Compiling llama.cpp; CUDA experiments |
+
+Quick reference:
+```bash
+# Ollama
+ollama run qwen3.5:4b
+curl localhost:11434/api/generate -d '{"model":"qwen3.5:4b","prompt":"hi"}'
+
+# llama.cpp (server + bench)
+cd ~/source/llama.cpp && ./build/bin/llama-server -m <gguf> -ngl 99
+./build/bin/llama-bench -m <gguf>
+
+# MAX
+cd ~/source/max-playground && pixi run max generate --model <hf-repo> --devices gpu
+```
+
+---
+
+## Phase 1 — Build a Transformer From Scratch (4–6 weeks)
+
+**Goal:** never treat the model as a black box again.
+
+### Do
+- [ ] Watch Karpathy's *Neural Networks: Zero to Hero* series end-to-end
+- [ ] Reimplement (do not copy-paste) micrograd → makemore → minGPT-style model in PyTorch
+- [ ] Implement scaled dot-product attention, causal masking, multi-head attention, residual stream, LayerNorm/RMSNorm, BPE tokenizer from scratch
+- [ ] Train a 10M-param model on your 5070 Ti; watch and interpret loss curves
+- [ ] Write a blog post: "What I learned building GPT from scratch"
+
+### Checkpoint
+You can draw the entire forward pass on a whiteboard: where every matrix comes from, what shape it is, and why.
+
+### Resources
+- **Karpathy — Neural Networks: Zero to Hero** (video series, the core of this phase): https://karpathy.ai/zero-to-hero.html
+- **Karpathy — "Let's build GPT: from scratch, in code, spelled out"**: https://www.youtube.com/watch?v=kCc8FmEb1nY
+- **Karpathy — "Let's build the GPT Tokenizer"**: https://www.youtube.com/watch?v=zduSFxRajkE
+- **Karpathy — "Deep Dive into LLMs like ChatGPT"** (big-picture context): https://www.youtube.com/watch?v=7xTGNNLPyMI
+- **3Blue1Brown — Neural Networks series** (intuition for backprop + attention chapters): https://www.3blue1brown.com/topics/neural-networks
+- **The Annotated Transformer** (line-by-line paper → code, Harvard NLP): https://nlp.seas.harvard.edu/annotated-transformer/
+- **minGPT** (reference implementation): https://github.com/karpathy/minGPT
+- **nanoGPT** (leaner successor): https://github.com/karpathy/nanoGPT
+- **Raschka — *Build a Large Language Model (From Scratch)*** (textbook that follows exactly this path): https://github.com/rasbt/LLMs-from-scratch
+- **Paper: "Attention Is All You Need"** (arXiv 1706.03762): https://arxiv.org/abs/1706.03762
+
+---
+
+## Phase 2 — Inference Internals (4–6 weeks)
+
+**Goal:** understand why tokens/sec and VRAM are what they are. The lab is already installed.
+
+### Do
+- [ ] Run `llama-bench` across quant levels (Q4_K_M vs Q8_0 vs F16) on the same model; build a size/quality/speed table in `benchmarks/`
+- [ ] Convert a Hugging Face model to GGUF yourself with `convert_hf_to_gguf.py`
+- [ ] Learn the knobs in `llama-server`: KV cache type (f16/q8_0/q4_0), context length, batch size, flash attention — measure each one's effect
+- [ ] Read llama.cpp source: `llama_decode` path, KV cache implementation, ggml tensor library
+- [ ] Read the FlashAttention and PagedAttention papers (links below); write a one-page summary of each in `notes/`
+- [ ] Experiment: why does generation slow down as context grows? Prove it with numbers.
+- [ ] Benchmark Ollama vs raw llama.cpp vs MAX on the same model + hardware; publish the table
+
+### Checkpoint
+You can explain the full memory budget: weights + KV cache + activations, and predict tokens/sec before running.
+
+### Resources
+- **llama.cpp** (the source IS the curriculum): https://github.com/ggml-org/llama.cpp
+- **GGML tensor library**: https://github.com/ggml-org/ggml
+- **Paper: FlashAttention** (arXiv 2205.14135): https://arxiv.org/abs/2205.14135
+- **Paper: FlashAttention-2** (arXiv 2307.08691): https://arxiv.org/abs/2307.08691
+- **Paper: PagedAttention / vLLM** (arXiv 2309.06180): https://arxiv.org/abs/2309.06180
+- **Lilian Weng — "Large Transformer Model Inference Optimization"**: https://lilianweng.github.io/posts/2023-01-10-inference-optimization/
+- **vLLM docs** (production serving concepts): https://docs.vllm.ai/
+- **Paper: GPTQ** (post-training quantization, arXiv 2210.17323): https://arxiv.org/abs/2210.17323
+- **Paper: AWQ** (activation-aware quantization, arXiv 2306.00978): https://arxiv.org/abs/2306.00978
+- **Paper: Speculative decoding** (Leviathan et al., arXiv 2211.17192): https://arxiv.org/abs/2211.17192
+- **Hugging Face GGUF docs**: https://huggingface.co/docs/hub/gguf
+
+---
+
+## Phase 3 — Fine-Tuning & Tweaking (6–8 weeks)
+
+**Goal:** the phase most industry work actually consists of.
+
+### Do
+- [ ] Learn LoRA and QLoRA theory (papers below), then practice with Unsloth (very 16 GB-friendly) and Hugging Face PEFT
+- [ ] Fine-tune Qwen3-4B (or similar) on a domain dataset you actually care about
+- [ ] Master chat templates, system prompts, and dataset formatting (this is half the quality battle)
+- [ ] Learn evals: run `lm-evaluation-harness` before AND after fine-tuning — "it seems better" is not a result
+- [ ] Try a preference-tuning method (DPO) on a small model
+- [ ] Ship the fine-tuned model to Hugging Face Hub with a model card
+
+### Checkpoint
+You've shipped a model whose behavior measurably changed, with before/after eval numbers.
+
+### Resources
+- **Unsloth docs** (fine-tuning on consumer GPUs): https://docs.unsloth.ai/
+- **Hugging Face PEFT docs**: https://huggingface.co/docs/peft
+- **Hugging Face TRL docs** (SFT/DPO/RLHF tooling): https://huggingface.co/docs/trl
+- **HF smol-course** (hands-on fine-tuning course): https://github.com/huggingface/smol-course
+- **Paper: LoRA** (arXiv 2106.09685): https://arxiv.org/abs/2106.09685
+- **Paper: QLoRA** (arXiv 2305.14314): https://arxiv.org/abs/2305.14314
+- **Paper: InstructGPT** (why instruction tuning + RLHF works, arXiv 2203.02155): https://arxiv.org/abs/2203.02155
+- **Paper: DPO** (Direct Preference Optimization, arXiv 2305.18290): https://arxiv.org/abs/2305.18290
+- **EleutherAI lm-evaluation-harness**: https://github.com/EleutherAI/lm-evaluation-harness
+- **Lilian Weng — "Prompt Engineering"**: https://lilianweng.github.io/posts/2023-03-15-prompt-engineering/
+
+---
+
+## Phase 4 — Serving & Production (3–4 weeks)
+
+**Goal:** the layer companies actually pay for.
+
+### Do
+- [ ] Run vLLM and `max serve` side by side on the same model; benchmark concurrent requests
+- [ ] Understand continuous batching, throughput-vs-latency tradeoffs, prefix caching
+- [ ] Build one end-to-end app: your Phase 3 fine-tuned model behind an OpenAI-compatible API, with streaming
+- [ ] Add observability: tokens/sec, TTFT (time-to-first-token), queue depth under load
+
+### Checkpoint
+A load-tested serving setup: known req/s at known latency, documented in `benchmarks/`.
+
+### Resources
+- **vLLM docs**: https://docs.vllm.ai/
+- **Modular MAX docs** (serving + MAX pipelines): https://docs.modular.com/max/
+- **OpenAI API reference** (the de-facto serving interface everyone copies): https://platform.openai.com/docs/api-reference
+- **Lilian Weng — "The Transformer Family"** (architecture variants): https://lilianweng.github.io/posts/2023-04-03-agent/ and architecture post: https://lilianweng.github.io/posts/2020-04-07-the-transformer-family/
+
+---
+
+## Phase 5 — Go Deep on One Thing (ongoing)
+
+Pick a differentiator and contribute. One deep skill beats shallow knowledge of ten.
+
+| Path | Why it's valuable | Start here |
+|---|---|---|
+| **GPU kernels (Mojo/CUDA)** | Rare skill; you already have MAX + CUDA 13.1 installed | Modular custom-ops tutorial + "Programming Massively Parallel Processors" (textbook below) |
+| **Evals & data** | Every team needs it, almost nobody does it well | lm-evaluation-harness PRs; build an eval suite for a domain |
+| **Quantization research** | Consumer-GPU inference depends on it | Implement a quant scheme; contribute to llama.cpp |
+| **Fine-tuning specialty** | Direct commercial demand | Public fine-tuned models with eval writeups |
+
+- [ ] Pick your path
+- [ ] Open at least one merged PR (llama.cpp, lm-evaluation-harness, vLLM, MAX are all active)
+- [ ] Publish a technical writeup of what you learned
+
+### Resources
+- **CUDA C++ Programming Guide** (NVIDIA): https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+- **Modular MAX custom ops (Mojo) docs**: https://docs.modular.com/max/tutorials/
+- **Mojo language docs**: https://docs.modular.com/mojo/
+- **llama.cpp good-first-issues**: https://github.com/ggml-org/llama.cpp/contribute
+
+---
+
+## Reference Library (read as needed, not front-to-back)
+
+### Textbooks
+- **Raschka — *Build a Large Language Model (From Scratch)*** — the Phase 1–2 companion: https://github.com/rasbt/LLMs-from-scratch
+- **Prince — *Understanding Deep Learning*** (free PDF): https://udlbook.github.io/udlbook/
+- **Goodfellow, Bengio, Courville — *Deep Learning*** (free): https://www.deeplearningbook.org/
+- **Jurafsky & Martin — *Speech and Language Processing*** (free 3rd-ed draft; transformer + LM chapters): https://web.stanford.edu/~jurafsky/slp3/
+- **Alammar & Grootendorst — *Hands-On Large Language Models***: https://www.llm-book.com/
+- **Zhang, Lipton, Li, Smola — *Dive into Deep Learning*** (free, PyTorch-based): https://d2l.ai/
+- **Kirk & Hwu — *Programming Massively Parallel Processors*** (the GPU kernel bible, for Phase 5)
+
+### Blogs worth following
+- **Lilian Weng**: https://lilianweng.github.io/ (deepest technical blog in the field)
+- **Jay Alammar — The Illustrated Transformer**: https://jalammar.github.io/illustrated-transformer/
+- **Sebastian Raschka (Ahead of AI)**: https://magazine.sebastianraschka.com/
+- **Hugging Face blog**: https://huggingface.co/blog
+- **Modular blog**: https://modular.com/blog
+
+### Papers that shaped the field (skim in order)
+1. Attention Is All You Need (2017) — https://arxiv.org/abs/1706.03762
+2. GPT-2 — "Language Models are Unsupervised Multitask Learners" — https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf
+3. GPT-3 (arXiv 2005.14165) — https://arxiv.org/abs/2005.14165
+4. Scaling Laws for Neural LMs (arXiv 2001.08361) — https://arxiv.org/abs/2001.08361
+5. Chinchilla / compute-optimal scaling (arXiv 2203.15556) — https://arxiv.org/abs/2203.15556
+6. LLaMA (arXiv 2302.13971) — https://arxiv.org/abs/2302.13971
+7. InstructGPT (arXiv 2203.02155) — https://arxiv.org/abs/2203.02155
+8. LoRA (arXiv 2106.09685) — https://arxiv.org/abs/2106.09685
+9. FlashAttention (arXiv 2205.14135) — https://arxiv.org/abs/2205.14135
+10. PagedAttention / vLLM (arXiv 2309.06180) — https://arxiv.org/abs/2309.06180
+
+### Courses (optional structure, if you want lectures)
+- **Stanford CS336 — Language Modeling from Scratch** (lectures online): https://stanford-cs336.github.io/
+- **Stanford CS224N — NLP with Deep Learning**: https://web.stanford.edu/class/cs224n/
+- **Hugging Face LLM Course** (free, practical): https://huggingface.co/learn/llm-course/chapter1/1
+- **fast.ai — Practical Deep Learning**: https://course.fast.ai/
+
+---
+
+## Cadence
+
+| Week | Focus |
+|------|-------|
+| 1–5 | Phase 1 — Transformer from scratch |
+| 6–11 | Phase 2 — Inference internals |
+| 12–19 | Phase 3 — Fine-tuning & tweaking |
+| 20–23 | Phase 4 — Serving & production |
+| 24+ | Phase 5 — Specialization (ongoing) |
+
+**Weekly loop:** weekend = new material + start the exercise. Weekdays = one 1 h session. Friday = write 3 sentences in `LOG.md`: what clicked, what's still fuzzy, what's next. Paste benchmark tables and loss curves as you produce them.
+
+---
+
+## Repo Layout
+
+```
+llm-mastery/
+├── README.md          ← this file: the plan
+├── LOG.md             ← weekly progress log (retros, results, curves)
+├── notes/             ← phase notes, paper summaries
+├── benchmarks/        ← llama-bench / vLLM / MAX results, your own tables
+└── projects/          ← from-scratch GPT, fine-tuned models, serving apps
+```
+
+## Progress
+
+- [ ] Phase 1 — Transformer from scratch
+- [ ] Phase 2 — Inference internals
+- [ ] Phase 3 — Fine-tuning & tweaking
+- [ ] Phase 4 — Serving & production
+- [ ] Phase 5 — Specialization + first merged PR
