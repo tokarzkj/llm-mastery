@@ -1,5 +1,8 @@
 # LLM Mastery
 
+> A public learning journal: from "uses LLMs" to building, tuning, and serving
+> them — with every benchmark, note, and project committed along the way.
+
 A self-paced curriculum for going from "uses LLMs" to "builds, tweaks, tunes, and serves LLMs" — designed around this machine (RTX 5070 Ti, 16 GB VRAM, Ubuntu 26.04) and the tooling already installed on it.
 
 **Why 16 GB is ideal for learning:** big enough to fine-tune 4B-8B models and serve real traffic; small enough that you must actually understand quantization, KV caches, and memory budgets instead of hiding behind scale.
