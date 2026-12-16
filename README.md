@@ -36,6 +36,19 @@ cd ~/source/max-playground && pixi run max generate --model <hf-repo> --devices 
 
 ---
 
+## Phase 0 — Orientation (1 week)
+
+**Goal:** a mental map of the whole pipeline, so nothing later feels like magic.
+
+### Do
+- [ ] Watch Karpathy's **"[1hr Talk] Intro to Large Language Models"**: https://www.youtube.com/watch?v=zjkBMFhNj_g
+- [ ] In `notes/phase-0.md`, write the 6 stages in your own words: data → tokenizer → pretraining → fine-tuning/RLHF → inference → serving. You'll revise this at every phase.
+
+### Checkpoint
+You can explain to a rubber duck why an LLM predicts *tokens*, not words — and why that matters.
+
+---
+
 ## Phase 1 — Build a Transformer From Scratch (4–6 weeks)
 
 **Goal:** never treat the model as a black box again.
@@ -210,7 +223,8 @@ Pick a differentiator and contribute. One deep skill beats shallow knowledge of 
 
 | Week | Focus |
 |------|-------|
-| 1–5 | Phase 1 — Transformer from scratch |
+| 1 | Phase 0 — Orientation |
+| 2 | Phase 1 starts — Transformer from scratch |
 | 6–11 | Phase 2 — Inference internals |
 | 12–19 | Phase 3 — Fine-tuning & tweaking |
 | 20–23 | Phase 4 — Serving & production |
@@ -233,6 +247,7 @@ llm-mastery/
 
 ## Progress
 
+- [ ] Phase 0 — Orientation
 - [ ] Phase 1 — Transformer from scratch
 - [ ] Phase 2 — Inference internals
 - [ ] Phase 3 — Fine-tuning & tweaking
