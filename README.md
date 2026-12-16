@@ -42,7 +42,7 @@ cd ~/source/max-playground && pixi run max generate --model <hf-repo> --devices 
 
 ### Do
 - [ ] Watch Karpathy's **"[1hr Talk] Intro to Large Language Models"**: https://www.youtube.com/watch?v=zjkBMFhNj_g
-- [ ] In `notes/phase-0.md`, write the 6 stages in your own words: data → tokenizer → pretraining → fine-tuning/RLHF → inference → serving. You'll revise this at every phase.
+- [ ] In `notes/phase-0.md`, write the 6 stages in your own words: data → tokenizer → pretraining → fine-tuning/RLHF → inference → serving. You'll revise this at every phase. **Blank spots are expected** — mark them as questions; later phases exist to fill exactly those. (The 1h talk is strong on the training half, sketchy on tokenization/inference/serving.)
 
 ### Checkpoint
 You can explain to a rubber duck why an LLM predicts *tokens*, not words — and why that matters.
