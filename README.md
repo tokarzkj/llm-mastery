@@ -3,7 +3,7 @@
 > A public learning journal: from "uses LLMs" to building, tuning, and serving
 > them — with every benchmark, note, and project committed along the way.
 
-A self-paced curriculum for going from "uses LLMs" to "builds, tweaks, tunes, and serves LLMs" — designed around this machine (RTX 5070 Ti, 16 GB VRAM, Ubuntu 26.04) and the tooling already installed on it.
+A self-paced curriculum for going from "uses LLMs" to "builds, tweaks, tunes, and serves LLMs" — designed for a single consumer GPU (reference build: RTX 5070 Ti, 16 GB VRAM, Ubuntu 26.04), adaptable to anything with ≥8 GB VRAM.
 
 **Why 16 GB is ideal for learning:** big enough to fine-tune 4B-8B models and serve real traffic; small enough that you must actually understand quantization, KV caches, and memory budgets instead of hiding behind scale.
 
@@ -11,14 +11,23 @@ A self-paced curriculum for going from "uses LLMs" to "builds, tweaks, tunes, an
 
 ---
 
-## Local Lab (already installed)
+## Using this template
 
-| Stack | Location | Purpose |
-|---|---|---|
-| Ollama | system service, `localhost:11434` | Fastest path to running models; OpenAI-compatible API |
-| llama.cpp | `~/source/llama.cpp` (built from source, CUDA sm_120) | Read-the-source learning; quantization; benchmarking |
-| Modular MAX + Mojo | `~/source/max-playground` (`pixi run max ...`) | Modern serving stack; custom GPU kernels in Mojo |
-| CUDA toolkit | `/usr/local/cuda-13.1` (nvcc on PATH via `/usr/local/cuda-13.1/bin`) | Compiling llama.cpp; CUDA experiments |
+Fork this repo, then treat `main` as **your** journal: fill in `LOG.md`, add notes, commit benchmarks and projects as you go. The curriculum itself lives on the `template` branch:
+
+- **Start here:** Phase 0 below. One video, one exercise, then Phase 1.
+- **Weekly cadence:** see the table near the bottom; the `LOG.md` template is pre-loaded.
+- **Curriculum updates:** improvements land on the `template` branch of the upstream repo. Pick them up with `git remote add upstream <original-url> && git fetch upstream && git merge upstream/template`.
+- **Your progress never syncs back** — merge conflicts in `LOG.md` are a feature, not a bug.
+
+The reference lab the benchmarks in this repo were produced on:
+
+| Stack | Purpose |
+|---|---|
+| Ollama (`localhost:11434`) | Fastest path to running models; OpenAI-compatible API |
+| llama.cpp (built from source, CUDA) | Read-the-source learning; quantization; benchmarking |
+| Modular MAX + Mojo (via pixi) | Modern serving stack; custom GPU kernels in Mojo |
+| CUDA toolkit (nvcc) | Compiling llama.cpp; CUDA experiments |
 
 Quick reference:
 ```bash
