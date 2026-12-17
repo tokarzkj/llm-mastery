@@ -65,8 +65,9 @@ python3 tests/test_tokenizer.py
 ## The loop
 
 1. `data/get_data.sh` → corpus
-2. Read **karpathy/minbpe's README (`algorithm` section)** (linked below) — the clearest
-   2-page spec of exactly what you're building
+2. Read **minbpe's `exercise.md`** (linked below) — the spec you're
+   implementing. Our scaffold is his Step 1; his Steps 2–3 are our stretch
+   goals, upgraded
 3. Implement `train` (find the most frequent adjacent pair, merge, repeat)
 4. Implement `encode` / `decode`
 5. `python3 tests/test_tokenizer.py` → all green
@@ -89,7 +90,7 @@ The tiktoken comparison prints compression ratios side by side — not an
 assert, just an honest mirror.
 
 ### Resources
-- **minbpe README — "Algorithm" section** (read this first — the spec you're implementing): https://github.com/karpathy/minbpe#algorithm
+- **minbpe — `exercise.md`** (read this first — the spec you're implementing): https://github.com/karpathy/minbpe/blob/master/exercise.md
 - **Karpathy — "Let's build the GPT Tokenizer"** (watch AFTER implementing): https://www.youtube.com/watch?v=zduSFxRajkE
 - **minbpe** (Karpathy's reference implementation — compare, don't copy): https://github.com/karpathy/minbpe
 - **Paper: Sennrich et al. — "Neural Machine Translation of Rare Words with Subword Units"** (the original BPE-for-NLP paper, arXiv 1508.07909): https://arxiv.org/abs/1508.07909
