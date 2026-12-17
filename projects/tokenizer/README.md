@@ -3,6 +3,41 @@
 The exercise from README Phase 1: implement byte-pair encoding — the algorithm
 that turns text into the token IDs every LLM consumes — with no dependencies.
 
+## Why encode at all?
+
+A neural network is a stack of matrix multiplications. It consumes vectors of
+numbers and produces vectors of numbers — so before *anything* else can
+happen, text must become numbers. Consistently and reversibly: the same string
+must always map to the same IDs, everywhere, forever.
+
+Three hard constraints shape the design:
+
+1. **The model's output layer is a probability over a fixed vocabulary.**
+   Every generation step is a `vocab_size`-way classification — one logit per
+   possible token. This is why vocab size is an architectural choice baked
+   into the model, not an implementation detail.
+2. **Sequence length costs compute.** Attention scales O(n²) with sequence
+   length. If every word became ~6 character-tokens, every document would be
+   2–3× longer than necessary. Tokenizers exist to *compress* text into
+   fewer, meaningful units.
+3. **No unknowns allowed.** Real text has emojis, code, CJK, typos. A
+   vocabulary of whole words would eventually meet a string it can't
+   represent. Starting from all 256 bytes guarantees every string can be
+   encoded and decoded losslessly.
+
+Byte-pair encoding is the compromise that satisfies all three: begin with
+256 raw bytes (solves 3), then *learn* merge rules that glue frequent
+adjacent pairs into single new tokens (solves 2), stopping at a vocab size
+that balances embedding-matrix cost against sequence length (tunes 1).
+
+What your trained tokenizer should reveal:
+
+- `" the"` → probably 1 token; `"tokenization"` → ~3; a random UUID → ~10
+- Natural English compresses ~3–4× (fewer tokens than bytes); random bytes
+  compress ~1× (nothing repeats)
+- Compression improves as `vocab_size` grows, with diminishing returns —
+  that's the stretch-goal curve below
+
 ## The contract
 
 `tokenizer.py` must expose:
@@ -30,11 +65,13 @@ python3 tests/test_tokenizer.py
 ## The loop
 
 1. `data/get_data.sh` → corpus
-2. Implement `train` (find the most frequent adjacent pair, merge, repeat)
-3. Implement `encode` / `decode`
-4. `python3 tests/test_tokenizer.py` → all green
-5. Re-read Karpathy's *"Let's build the GPT Tokenizer"* and compare choices
-   with yours — where did he split on regex first? why?
+2. Read **karpathy/minbpe's `algorithm.md`** (linked below) — the clearest
+   2-page spec of exactly what you're building
+3. Implement `train` (find the most frequent adjacent pair, merge, repeat)
+4. Implement `encode` / `decode`
+5. `python3 tests/test_tokenizer.py` → all green
+6. *Now* watch Karpathy's *"Let's build the GPT Tokenizer"* and compare
+   choices with yours — where did he split on regex first? why?
 
 ## Verification
 
@@ -50,6 +87,13 @@ python3 tests/test_tokenizer.py
 
 The tiktoken comparison prints compression ratios side by side — not an
 assert, just an honest mirror.
+
+### Resources
+- **minbpe — `algorithm.md`** (read this first — the spec you're implementing): https://github.com/karpathy/minbpe/blob/master/algorithm.md
+- **Karpathy — "Let's build the GPT Tokenizer"** (watch AFTER implementing): https://www.youtube.com/watch?v=zduSFxRajkE
+- **minbpe** (Karpathy's reference implementation — compare, don't copy): https://github.com/karpathy/minbpe
+- **Paper: Sennrich et al. — "Neural Machine Translation of Rare Words with Subword Units"** (the original BPE-for-NLP paper, arXiv 1508.07909): https://arxiv.org/abs/1508.07909
+- **tiktoken** (OpenAI's tokenizer — the test suite compares compression against it): https://github.com/openai/tiktoken
 
 ## Stretch goals (after tests pass)
 
