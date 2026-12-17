@@ -58,14 +58,38 @@ You can explain to a rubber duck why an LLM predicts *tokens*, not words — and
 
 ---
 
-## Phase 1 — Build a Transformer From Scratch (4–6 weeks)
+## Phase 1 — Tokenization, Build-First (1–2 weeks)
+
+**Goal:** know exactly how text becomes numbers — by building it before watching anyone else do it.
+
+The exercise lives in `projects/tokenizer/` (scaffold + test suite included):
+
+### Do
+- [ ] Read `projects/tokenizer/README.md`, run `data/get_data.sh`
+- [ ] Implement `train()` in `tokenizer.py` from scratch — no video first, let the tests drive
+- [ ] Pass all 5 tests in `tests/test_tokenizer.py` (round-trip ASCII/unicode, empty, determinism, compression)
+- [ ] *Then* watch Karpathy's **"Let's build the GPT Tokenizer"** and compare his choices with yours
+- [ ] Stretch: GPT-2-style regex pre-tokenization; save/load vocab; tokens-vs-vocab_size curve
+
+### Checkpoint
+You can explain why LLMs can't count the letters in "strawberry" — because you built the reason.
+
+### Resources
+- **Karpathy — "Let's build the GPT Tokenizer"** (watch AFTER implementing): https://www.youtube.com/watch?v=zduSFxRajkE
+- **minbpe** (Karpathy's reference implementation — compare, don't copy): https://github.com/karpathy/minbpe
+- **Paper: Sennrich et al. — "Neural Machine Translation of Rare Words with Subword Units"** (the original BPE-for-NLP paper, arXiv 1508.07909): https://arxiv.org/abs/1508.07909
+- **tiktoken** (OpenAI's tokenizer — the test suite compares compression against it): https://github.com/openai/tiktoken
+
+---
+
+## Phase 2 — Build a Transformer From Scratch (4–6 weeks)
 
 **Goal:** never treat the model as a black box again.
 
 ### Do
 - [ ] Watch Karpathy's *Neural Networks: Zero to Hero* series end-to-end
 - [ ] Reimplement (do not copy-paste) micrograd → makemore → minGPT-style model in PyTorch
-- [ ] Implement scaled dot-product attention, causal masking, multi-head attention, residual stream, LayerNorm/RMSNorm, BPE tokenizer from scratch
+- [ ] Implement scaled dot-product attention, causal masking, multi-head attention, residual stream, LayerNorm/RMSNorm from scratch
 - [ ] Train a 10M-param model on your 5070 Ti; watch and interpret loss curves
 - [ ] Write a blog post: "What I learned building GPT from scratch"
 
@@ -75,7 +99,6 @@ You can draw the entire forward pass on a whiteboard: where every matrix comes f
 ### Resources
 - **Karpathy — Neural Networks: Zero to Hero** (video series, the core of this phase): https://karpathy.ai/zero-to-hero.html
 - **Karpathy — "Let's build GPT: from scratch, in code, spelled out"**: https://www.youtube.com/watch?v=kCc8FmEb1nY
-- **Karpathy — "Let's build the GPT Tokenizer"**: https://www.youtube.com/watch?v=zduSFxRajkE
 - **Karpathy — "Deep Dive into LLMs like ChatGPT"** (big-picture context): https://www.youtube.com/watch?v=7xTGNNLPyMI
 - **3Blue1Brown — Neural Networks series** (intuition for backprop + attention chapters): https://www.3blue1brown.com/topics/neural-networks
 - **The Annotated Transformer** (line-by-line paper → code, Harvard NLP): https://nlp.seas.harvard.edu/annotated-transformer/
@@ -86,7 +109,7 @@ You can draw the entire forward pass on a whiteboard: where every matrix comes f
 
 ---
 
-## Phase 2 — Inference Internals (4–6 weeks)
+## Phase 3 — Inference Internals (4–6 weeks)
 
 **Goal:** understand why tokens/sec and VRAM are what they are. The lab is already installed.
 
@@ -117,7 +140,7 @@ You can explain the full memory budget: weights + KV cache + activations, and pr
 
 ---
 
-## Phase 3 — Fine-Tuning & Tweaking (6–8 weeks)
+## Phase 4 — Fine-Tuning & Tweaking (6–8 weeks)
 
 **Goal:** the phase most industry work actually consists of.
 
@@ -146,14 +169,14 @@ You've shipped a model whose behavior measurably changed, with before/after eval
 
 ---
 
-## Phase 4 — Serving & Production (3–4 weeks)
+## Phase 5 — Serving & Production (3–4 weeks)
 
 **Goal:** the layer companies actually pay for.
 
 ### Do
 - [ ] Run vLLM and `max serve` side by side on the same model; benchmark concurrent requests
 - [ ] Understand continuous batching, throughput-vs-latency tradeoffs, prefix caching
-- [ ] Build one end-to-end app: your Phase 3 fine-tuned model behind an OpenAI-compatible API, with streaming
+- [ ] Build one end-to-end app: your Phase 4 fine-tuned model behind an OpenAI-compatible API, with streaming
 - [ ] Add observability: tokens/sec, TTFT (time-to-first-token), queue depth under load
 
 ### Checkpoint
@@ -167,7 +190,7 @@ A load-tested serving setup: known req/s at known latency, documented in `benchm
 
 ---
 
-## Phase 5 — Go Deep on One Thing (ongoing)
+## Phase 6 — Go Deep on One Thing (ongoing)
 
 Pick a differentiator and contribute. One deep skill beats shallow knowledge of ten.
 
@@ -193,13 +216,13 @@ Pick a differentiator and contribute. One deep skill beats shallow knowledge of 
 ## Reference Library (read as needed, not front-to-back)
 
 ### Textbooks
-- **Raschka — *Build a Large Language Model (From Scratch)*** — the Phase 1–2 companion: https://github.com/rasbt/LLMs-from-scratch
+- **Raschka — *Build a Large Language Model (From Scratch)*** — the Phase 2–3 companion: https://github.com/rasbt/LLMs-from-scratch
 - **Prince — *Understanding Deep Learning*** (free PDF): https://udlbook.github.io/udlbook/
 - **Goodfellow, Bengio, Courville — *Deep Learning*** (free): https://www.deeplearningbook.org/
 - **Jurafsky & Martin — *Speech and Language Processing*** (free 3rd-ed draft; transformer + LM chapters): https://web.stanford.edu/~jurafsky/slp3/
 - **Alammar & Grootendorst — *Hands-On Large Language Models***: https://www.llm-book.com/
 - **Zhang, Lipton, Li, Smola — *Dive into Deep Learning*** (free, PyTorch-based): https://d2l.ai/
-- **Kirk & Hwu — *Programming Massively Parallel Processors*** (the GPU kernel bible, for Phase 5)
+- **Kirk & Hwu — *Programming Massively Parallel Processors*** (the GPU kernel bible, for Phase 6)
 
 ### Blogs worth following
 - **Lilian Weng**: https://lilianweng.github.io/ (deepest technical blog in the field)
@@ -233,11 +256,12 @@ Pick a differentiator and contribute. One deep skill beats shallow knowledge of 
 | Week | Focus |
 |------|-------|
 | 1 | Phase 0 — Orientation |
-| 2 | Phase 1 starts — Transformer from scratch |
-| 6–11 | Phase 2 — Inference internals |
-| 12–19 | Phase 3 — Fine-tuning & tweaking |
-| 20–23 | Phase 4 — Serving & production |
-| 24+ | Phase 5 — Specialization (ongoing) |
+| 2–3 | Phase 1 — Tokenizer project (build-first) |
+| 4–8 | Phase 2 — Transformer from scratch |
+| 9–14 | Phase 3 — Inference internals |
+| 15–22 | Phase 4 — Fine-tuning & tweaking |
+| 23–26 | Phase 5 — Serving & production |
+| 27+ | Phase 6 — Specialization (ongoing) |
 
 **Weekly loop:** weekend = new material + start the exercise. Weekdays = one 1 h session. Friday = write 3 sentences in `LOG.md`: what clicked, what's still fuzzy, what's next. Paste benchmark tables and loss curves as you produce them.
 
@@ -257,8 +281,9 @@ llm-mastery/
 ## Progress
 
 - [ ] Phase 0 — Orientation
-- [ ] Phase 1 — Transformer from scratch
-- [ ] Phase 2 — Inference internals
-- [ ] Phase 3 — Fine-tuning & tweaking
-- [ ] Phase 4 — Serving & production
-- [ ] Phase 5 — Specialization + first merged PR
+- [ ] Phase 1 — Tokenizer project
+- [ ] Phase 2 — Transformer from scratch
+- [ ] Phase 3 — Inference internals
+- [ ] Phase 4 — Fine-tuning & tweaking
+- [ ] Phase 5 — Serving & production
+- [ ] Phase 6 — Specialization + first merged PR
