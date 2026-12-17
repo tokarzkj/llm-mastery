@@ -65,13 +65,15 @@ python3 tests/test_tokenizer.py
 ## The loop
 
 1. `data/get_data.sh` → corpus
-2. Read **minbpe's `exercise.md`** (linked below) — the spec you're
-   implementing. Our scaffold is his Step 1; his Steps 2–3 are our stretch
-   goals, upgraded
-3. Implement `train` (find the most frequent adjacent pair, merge, repeat)
-4. Implement `encode` / `decode`
-5. `python3 tests/test_tokenizer.py` → all green
-6. *Now* watch Karpathy's *"Let's build the GPT Tokenizer"* and compare
+2. **Understand the algorithm** (~15 min): Wikipedia's BPE article has the
+   classic worked example; the Hugging Face course section walks the same
+   algorithm with word counts (links below)
+3. Skim **minbpe's `exercise.md`** — the build spec. Our scaffold is his
+   Step 1; his Steps 2–3 are our stretch goals, upgraded
+4. Implement `train` (find the most frequent adjacent pair, merge, repeat)
+5. Implement `encode` / `decode`
+6. `python3 tests/test_tokenizer.py` → all green
+7. *Now* watch Karpathy's *"Let's build the GPT Tokenizer"* and compare
    choices with yours — where did he split on regex first? why?
 
 ## Verification
@@ -90,7 +92,9 @@ The tiktoken comparison prints compression ratios side by side — not an
 assert, just an honest mirror.
 
 ### Resources
-- **minbpe — `exercise.md`** (read this first — the spec you're implementing): https://github.com/karpathy/minbpe/blob/master/exercise.md
+- **Wikipedia — Byte pair encoding** (read first: the canonical worked example, `aaabdaaabac` → merges → encoding): https://en.wikipedia.org/wiki/Byte_pair_encoding
+- **Hugging Face LLM Course, ch. 6.5 — Byte-Pair Encoding tokenization** (the same algorithm, walked through with counts on a toy corpus): https://huggingface.co/learn/llm-course/chapter6/5
+- **minbpe — `exercise.md`** (the build spec — what to implement): https://github.com/karpathy/minbpe/blob/master/exercise.md
 - **Karpathy — "Let's build the GPT Tokenizer"** (watch AFTER implementing): https://www.youtube.com/watch?v=zduSFxRajkE
 - **minbpe** (Karpathy's reference implementation — compare, don't copy): https://github.com/karpathy/minbpe
 - **Paper: Sennrich et al. — "Neural Machine Translation of Rare Words with Subword Units"** (the original BPE-for-NLP paper, arXiv 1508.07909): https://arxiv.org/abs/1508.07909
