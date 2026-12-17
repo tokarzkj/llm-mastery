@@ -65,9 +65,13 @@ python3 tests/test_tokenizer.py
 ## The loop
 
 1. `data/get_data.sh` → corpus
-2. **Understand the algorithm** (~15 min): Wikipedia's BPE article has the
-   classic worked example; the Hugging Face course section walks the same
-   algorithm with word counts (links below)
+2. **Understand the algorithm** (~10 min): read ONLY Wikipedia's worked
+   example (`aaabdaaabac` → merges). That *is* the algorithm — count adjacent
+   pairs, merge the most frequent, repeat.
+   **Skip HF course ch. 6.5 for now** — it presents BPE with pre-tokenization
+   and word-frequency weighting, refinements our exercise deliberately omits
+   (they return as stretch goals). Reading it before coding is how you end up
+   looking for words in an algorithm that never sees them.
 3. Skim **minbpe's `exercise.md`** — the build spec. Our scaffold is his
    Step 1; his Steps 2–3 are our stretch goals, upgraded
 4. Implement `train` (find the most frequent adjacent pair, merge, repeat)
@@ -93,8 +97,8 @@ assert, just an honest mirror.
 
 ### Resources
 - **Wikipedia — Byte pair encoding** (read first: the canonical worked example, `aaabdaaabac` → merges → encoding): https://en.wikipedia.org/wiki/Byte_pair_encoding
-- **Hugging Face LLM Course, ch. 6.5 — Byte-Pair Encoding tokenization** (the same algorithm, walked through with counts on a toy corpus): https://huggingface.co/learn/llm-course/chapter6/5
 - **minbpe — `exercise.md`** (the build spec — what to implement): https://github.com/karpathy/minbpe/blob/master/exercise.md
+- **Hugging Face LLM Course, ch. 6.5 — BPE tokenization** (OPTIONAL, after your tests pass: the full pipeline including pre-tokenization — see the loop note above): https://huggingface.co/learn/llm-course/chapter6/5
 - **Karpathy — "Let's build the GPT Tokenizer"** (watch AFTER implementing): https://www.youtube.com/watch?v=zduSFxRajkE
 - **minbpe** (Karpathy's reference implementation — compare, don't copy): https://github.com/karpathy/minbpe
 - **Paper: Sennrich et al. — "Neural Machine Translation of Rare Words with Subword Units"** (the original BPE-for-NLP paper, arXiv 1508.07909): https://arxiv.org/abs/1508.07909
