@@ -27,3 +27,6 @@ dist/
 Thumbs.db
 .idea/
 .vscode/
+
+# local session tracker (not source controlled)
+/SESSION.md
