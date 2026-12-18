@@ -47,7 +47,12 @@ class BPETokenizer:
         return new_ids
 
     def encode(self, text: str) -> list[int]:
-        raise NotImplementedError
+        ids = list(text.encode("utf-8"))
+        for m, idx in self.merges.items():
+            ids = self._merge(ids, m, idx)
+
+        return ids
 
     def decode(self, ids: list[int]) -> str:
-        raise NotImplementedError
+        encoded_str = [self.vocab[i] for i in ids]
+        return b"".join(encoded_str).decode("utf-8")
