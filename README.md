@@ -11,6 +11,33 @@ A self-paced curriculum for going from "uses LLMs" to "builds, tweaks, tunes, an
 
 ---
 
+## Disclaimer — how to use this (and AI) honestly
+
+The curriculum in this repo was structured with AI assistance. That is the
+**only** thing AI is for here: structure, review, and identifying
+deficiencies. It is not a shortcut around the work.
+
+- **You watch the videos. You read the papers. You write the code.** Every
+  resource linked here was authored by someone who put in the hours — the
+  expectation is that you digest *their* material yourself, not an AI's
+  summary of it.
+- If you catch yourself asking an AI what a video said instead of watching
+  it, that's the failure mode this repo exists to prevent. Close the tab,
+  watch the video.
+- Deficiency-finding is the legitimate role: having AI review your tokenizer,
+  grade your phase notes, or stress-test your mental model *after* you've
+  done the work — that's what makes the loop tighter, not cheaper.
+
+**Support the authors.** This curriculum is built on the generosity of people
+who publish world-class material — often free. Support them in whatever
+manner they accept: watch Karpathy's videos on his channel and subscribe; buy
+the textbooks (and donate when they're free, like Prince's *Understanding
+Deep Learning*); star and sponsor the open-source projects (llama.cpp, vLLM,
+Hugging Face); attend talks; cite sources. If a resource carried you through a
+phase, paying it forward is part of finishing the phase.
+
+---
+
 ## Local Lab (already installed)
 
 | Stack | Location | Purpose |
