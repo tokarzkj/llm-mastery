@@ -76,7 +76,7 @@ python3 tests/test_tokenizer.py
    Step 1; his Steps 2–3 are our stretch goals, upgraded
 4. Implement `train` (find the most frequent adjacent pair, merge, repeat)
 5. Implement `encode` / `decode`
-6. `python3 tests/test_tokenizer.py` → all green
+6. `make test` (or `python3 tests/test_tokenizer.py`) → all green
 7. *Now* watch Karpathy's *"Let's build the GPT Tokenizer"* and compare
    choices with yours — where did he split on regex first? why?
 

@@ -53,12 +53,12 @@ def test_roundtrip_ascii(t: BPETokenizer, corpus: str) -> None:
     assert t.decode(ids) == sample, "decode(encode(x)) != x on ASCII text"
 
 
-def test_roundtrip_unicode(t: BPETokenizer) -> None:
+def test_roundtrip_unicode(t: BPETokenizer, corpus: str) -> None:
     ids = t.encode(EXOTIC)
     assert t.decode(ids) == EXOTIC, "decode(encode(x)) != x on unicode/emoji/CJK"
 
 
-def test_roundtrip_empty(t: BPETokenizer) -> None:
+def test_roundtrip_empty(t: BPETokenizer, corpus: str) -> None:
     assert t.encode("") == [], "encode('') should be an empty list"
     assert t.decode([]) == "", "decode([]) should be an empty string"
 
