@@ -10,7 +10,9 @@ even in a brand-new session with no memory of previous conversations.
 
 ## Steps
 
-1. Read `SESSION.md` at the repo root. It contains the "Where we left off"
+1. Read `AGENTS.md` at the repo root if present, and follow its tutoring
+   rules for the rest of the session (attribution, struggle ladder).
+2. Read `SESSION.md` at the repo root. It contains the "Where we left off"
    handoff (date, done-list, next steps, retained mental models) plus Ops
    quirks and repo conventions. This is the primary source.
 2. Cross-check with git: `git log --oneline -10` and `git status --short`
