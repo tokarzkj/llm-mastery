@@ -14,7 +14,8 @@ even in a brand-new session with no memory of previous conversations.
    rules for the rest of the session (attribution, struggle ladder).
 2. Read `SESSION.md` at the repo root. It contains the "Where we left off"
    handoff (date, done-list, next steps, retained mental models) plus Ops
-   quirks and repo conventions. This is the primary source.
+   quirks and repo conventions. This is the primary source. If it does not
+   exist, say so and offer to create one once this session's work is done.
 3. Cross-check with git: `git log --oneline -10` and `git status --short`
    (uncommitted work in progress matters).
 4. Skim `LOG.md` tail for the most recent weekly entries, if present.

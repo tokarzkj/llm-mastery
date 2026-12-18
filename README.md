@@ -46,8 +46,10 @@ Fork this repo, then treat `main` as **your** journal: fill in `LOG.md`, add not
 - **Weekly cadence:** see the table near the bottom; the `LOG.md` template is pre-loaded.
 - **Curriculum updates:** improvements land on the `template` branch of the upstream repo. Pick them up with `git remote add upstream <original-url> && git fetch upstream && git merge upstream/template`.
 - **Your progress never syncs back** — merge conflicts in `LOG.md` are a feature, not a bug.
+- **Session tooling:** the repo ships opencode helpers — a `/break` command (updates the gitignored `SESSION.md` handoff, prints resume instructions) and a `session-recovery` skill that reconstructs state in any future session. `AGENTS.md` is picked up automatically when you start opencode in this directory; the skill reads it too.
+- **Clean start:** forking inherits the upstream journal's history. If you'd rather begin with an empty journal, run `git checkout -B main template` after forking — `template` stays your curriculum.
 
-The reference lab the benchmarks in this repo were produced on:
+The lab this curriculum was written against (build your own — any GPU with ≥8 GB VRAM works):
 
 | Stack | Purpose |
 |---|---|
@@ -63,11 +65,11 @@ ollama run qwen3.5:4b
 curl localhost:11434/api/generate -d '{"model":"qwen3.5:4b","prompt":"hi"}'
 
 # llama.cpp (server + bench)
-cd ~/source/llama.cpp && ./build/bin/llama-server -m <gguf> -ngl 99
+cd <your-llama.cpp-checkout> && ./build/bin/llama-server -m <gguf> -ngl 99
 ./build/bin/llama-bench -m <gguf>
 
 # MAX
-cd ~/source/max-playground && pixi run max generate --model <hf-repo> --devices gpu
+cd <your-max-project> && pixi run max generate --model <hf-repo> --devices gpu
 ```
 
 ---
@@ -117,7 +119,7 @@ You can explain why LLMs can't count the letters in "strawberry" — because you
 - [ ] Watch Karpathy's *Neural Networks: Zero to Hero* series end-to-end
 - [ ] Reimplement (do not copy-paste) micrograd → makemore → minGPT-style model in PyTorch
 - [ ] Implement scaled dot-product attention, causal masking, multi-head attention, residual stream, LayerNorm/RMSNorm from scratch
-- [ ] Train a 10M-param model on your 5070 Ti; watch and interpret loss curves
+- [ ] Train a 10M-param model on your GPU; watch and interpret loss curves
 - [ ] Write a blog post: "What I learned building GPT from scratch"
 
 ### Checkpoint
@@ -138,7 +140,7 @@ You can draw the entire forward pass on a whiteboard: where every matrix comes f
 
 ## Phase 3 — Inference Internals (4–6 weeks)
 
-**Goal:** understand why tokens/sec and VRAM are what they are. The lab is already installed.
+**Goal:** understand why tokens/sec and VRAM are what they are. You will need at least one engine installed (Ollama is the fastest path).
 
 ### Do
 - [ ] Run `llama-bench` across quant levels (Q4_K_M vs Q8_0 vs F16) on the same model; build a size/quality/speed table in `benchmarks/`
@@ -224,7 +226,7 @@ Pick a differentiator and contribute. One deep skill beats shallow knowledge of 
 
 | Path | Why it's valuable | Start here |
 |---|---|---|
-| **GPU kernels (Mojo/CUDA)** | Rare skill; you already have MAX + CUDA 13.1 installed | Modular custom-ops tutorial + "Programming Massively Parallel Processors" (textbook below) |
+| **GPU kernels (Mojo/CUDA)** | Rare skill; MAX ships a Mojo-based custom-ops path | Modular custom-ops tutorial + "Programming Massively Parallel Processors" (textbook below) |
 | **Evals & data** | Every team needs it, almost nobody does it well | lm-evaluation-harness PRs; build an eval suite for a domain |
 | **Quantization research** | Consumer-GPU inference depends on it | Implement a quant scheme; contribute to llama.cpp |
 | **Fine-tuning specialty** | Direct commercial demand | Public fine-tuned models with eval writeups |

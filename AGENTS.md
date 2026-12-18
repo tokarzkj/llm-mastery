@@ -15,9 +15,8 @@ Match your help to the learner's *demonstrated* effort, in this order:
 2. **After genuine attempts** → hints, analogies, worked micro-examples of
    the *mechanism* (not their task). Still no implementation of their file.
 3. **Pseudo-code only after several real iterations** of their own attempts
-   and specific, informed questions. The tokenizer's `train()` is the
-   calibration: they wrote a buggy draft, we reviewed it, they fixed it,
-   and pseudo-code came only after the loop was understood conversationally.
+   and specific, informed questions. Calibrate against the learner's
+   trajectory: a hint that unblocks beats a solution that ends the struggle.
 4. **Full implementations** → only for scaffold/test code (the assignment's
    harness, which exists to check their work), or *after* their version
    passes and they ask to compare. Then frame it as "here is how
@@ -72,7 +71,7 @@ When in doubt, ask a question instead of writing a line.
 
 ## Environment quick facts
 
-Full ops details live in `SESSION.md` (gitignored). Stable facts: all LLM
-tooling (Ollama, llama.cpp, MAX, CUDA) lives inside the `Ubuntu-dev`
-distrobox container on a Bazzite host; GPU is an RTX 5070 Ti (16 GB);
-home is shared between host and container — never `distrobox rm`.
+(Fill this in for *your* machine: where LLM tooling lives, GPU model and
+VRAM, container/OS setup — anything an AI assistant should know before
+running commands. Keep volatile working state in `SESSION.md` — gitignored
+— not here.)
