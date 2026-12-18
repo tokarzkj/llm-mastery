@@ -204,7 +204,8 @@ A load-tested serving setup: known req/s at known latency, documented in `benchm
 - **vLLM docs**: https://docs.vllm.ai/
 - **Modular MAX docs** (serving + MAX pipelines): https://docs.modular.com/max/
 - **OpenAI API reference** (the de-facto serving interface everyone copies): https://platform.openai.com/docs/api-reference
-- **Lilian Weng — "The Transformer Family"** (architecture variants): https://lilianweng.github.io/posts/2023-04-03-agent/ and architecture post: https://lilianweng.github.io/posts/2020-04-07-the-transformer-family/
+- **Lilian Weng — "LLM Powered Autonomous Agents"**: https://lilianweng.github.io/posts/2023-06-23-agent/
+- **Lilian Weng — "The Transformer Family"** (architecture variants): https://lilianweng.github.io/posts/2020-04-07-the-transformer-family/
 
 ---
 
@@ -224,7 +225,7 @@ Pick a differentiator and contribute. One deep skill beats shallow knowledge of 
 - [ ] Publish a technical writeup of what you learned
 
 ### Resources
-- **CUDA C++ Programming Guide** (NVIDIA): https://docs.nvidia.com/cuda/cuda-c-programming-guide/
+- **CUDA C++ Programming Guide** (NVIDIA): https://docs.nvidia.com/cuda/cuda-c-programming-guide/index.html
 - **Modular MAX custom ops (Mojo) docs**: https://docs.modular.com/max/tutorials/
 - **Mojo language docs**: https://docs.modular.com/mojo/
 - **llama.cpp good-first-issues**: https://github.com/ggml-org/llama.cpp/contribute

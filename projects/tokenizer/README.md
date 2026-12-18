@@ -32,9 +32,12 @@ that balances embedding-matrix cost against sequence length (tunes 1).
 
 What your trained tokenizer should reveal:
 
-- `" the"` → probably 1 token; `"tokenization"` → ~3; a random UUID → ~10
-- Natural English compresses ~3–4× (fewer tokens than bytes); random bytes
-  compress ~1× (nothing repeats)
+- `" the"` → probably 1 token; `"tokenization"` → a few; a random UUID →
+  many (roughly one token per byte — nothing repeats)
+- Natural English compresses: production tokenizers (50k–128k vocab) reach
+  ~3–4× fewer tokens than bytes. **Your vocab-512 build should land around
+  ~1.5–2.5×** — the gap is vocabulary size, not a bug in your code
+- Random bytes compress ~1× on any tokenizer (nothing repeats)
 - Compression improves as `vocab_size` grows, with diminishing returns —
   that's the stretch-goal curve below
 

@@ -1,6 +1,9 @@
-.PHONY: all test smoke clean
+.PHONY: all test smoke data clean
 
 all: smoke test
+
+data:
+	./data/get_data.sh
 
 test:
 	python3 tests/test_tokenizer.py
