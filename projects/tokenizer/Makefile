@@ -1,4 +1,6 @@
-.PHONY: test smoke clean
+.PHONY: all test smoke clean
+
+all: smoke test
 
 test:
 	python3 tests/test_tokenizer.py
