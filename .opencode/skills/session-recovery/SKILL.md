@@ -15,13 +15,13 @@ even in a brand-new session with no memory of previous conversations.
 2. Read `SESSION.md` at the repo root. It contains the "Where we left off"
    handoff (date, done-list, next steps, retained mental models) plus Ops
    quirks and repo conventions. This is the primary source.
-2. Cross-check with git: `git log --oneline -10` and `git status --short`
+3. Cross-check with git: `git log --oneline -10` and `git status --short`
    (uncommitted work in progress matters).
-3. Skim `LOG.md` tail for the most recent weekly entries, if present.
-4. If the handoff names a verification command (e.g. `make smoke`,
+4. Skim `LOG.md` tail for the most recent weekly entries, if present.
+5. If the handoff names a verification command (e.g. `make smoke`,
    `make test` in a subdirectory), run it to confirm the recorded state
    still matches reality.
-5. Report to the user, in this order:
+6. Report to the user, in this order:
    - one-paragraph state summary (what's done, what's mid-flight)
    - the numbered next actions from SESSION.md
    - anything the verification run contradicted

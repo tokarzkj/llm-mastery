@@ -41,7 +41,7 @@ EXOTIC = (
     "Héllo wörld — naïve café résumé. "
     "日本語のテキスト。中文文本。한국어 텍스트. "
     "Emoji: 🚀🔥🤖 and mixed emoji 👨‍👩‍👧‍👦. "
-    "Tabs\tand\nnewlines\r\nplus null-ish chars ✓ ✗ ≈ £€¥"
+    "Tabs\tand\nnewlines\r\nplus a literal NUL \x00 char ✓ ✗ ≈ £€¥"
 )
 
 
@@ -80,16 +80,21 @@ TESTS = [test_roundtrip_ascii, test_roundtrip_unicode, test_roundtrip_empty,
          test_deterministic, test_compression]
 
 
-def tiktoken_report(corpus: str) -> None:
+def tiktoken_report(corpus: str, t: BPETokenizer) -> None:
     try:
         import tiktoken
     except ImportError:
         print("\n[tiktoken] not installed — skipping comparison (optional)")
         return
-    enc = tiktoken.get_encoding("o200k_base")
-    t = BPETokenizer()
-    t.train(corpus, VOCAB_SIZE)
-    mine = len(corpus.encode("utf-8")) / max(len(t.encode(corpus)), 1)
+    try:
+        enc = tiktoken.get_encoding("o200k_base")
+        mine = len(corpus.encode("utf-8")) / max(len(t.encode(corpus)), 1)
+    except NotImplementedError:
+        print("\n[tiktoken] encode() not implemented yet — comparison skipped")
+        return
+    except Exception as e:
+        print(f"\n[tiktoken] comparison skipped ({type(e).__name__}: {e})")
+        return
     theirs = len(corpus.encode("utf-8")) / max(len(enc.encode(corpus)), 1)
     print(f"\n[tiktoken] compression on same corpus:  yours {mine:.2f}x  vs  o200k_base {theirs:.2f}x")
 
@@ -119,10 +124,13 @@ def main() -> int:
         except AssertionError as e:
             failed += 1
             print(f"FAIL  {name}\n      -> {e}")
+        except Exception as e:
+            failed += 1
+            print(f"FAIL  {name}\n      -> {type(e).__name__}: {e}")
         else:
             print(f"PASS  {name}")
 
-    tiktoken_report(corpus)
+    tiktoken_report(corpus, t)
     print()
     if failed:
         print(f"{failed}/{len(TESTS)} tests failing — back to tokenizer.py")
