@@ -21,7 +21,7 @@ Modern LLMs are grown, not programmed. Interpretability is the attempt to
 reverse-engineer the grown thing: find the **features** (what a neuron or
 direction represents), the **circuits** (how features compose into
 behaviors), and the **phenomena** (superposition, in-context learning,
-grokking). The classic results are all GPT-2-scale — which is exactly why
+grokking (Power et al., 2022)). The classic results are all GPT-2-scale — which is exactly why
 your 16 GB card is the right lab.
 
 ---
@@ -31,11 +31,11 @@ your 16 GB card is the right lab.
 | Tier | Model | Size | Why |
 |---|---|---|---|
 | 0 | GPT-2 small | 124M | The lab rat. Every known circuit documented. Millisecond ablations |
-| 0 | TinyStories-33M | 33M | Interpretable by design; retrainable overnight |
-| 1 | Pythia-410M / 1.4B | 410M–1.4B | EleutherAI's science suite: ~16 checkpoints across training — watch circuits *form* |
+| 0 | TinyStories-33M | 33M (non-embedding) | Interpretable by design; retrainable overnight |
+| 1 | Pythia-410M / 1.4B | 410M–1.4B | EleutherAI's science suite: 154 checkpoints per model across training — watch circuits *form* |
 | 2 | SmolLM2-1.7B | 1.7B | HF's clean modern baseline |
 | 2 | Qwen3-1.7B / 4B | 1.7B–4B | Current-gen mechanisms to dissect: GQA, QK-norm, RMSNorm |
-| 3 | OLMo-2-1B / 7B | 1B–7B | Ai2 released data + code + checkpoints — the only "why was it trained this way" model |
+| 3 | OLMo-2-0425-1B / OLMo-2-1124-7B | 1B–7B | Ai2 released data + code + checkpoints — the most completely open lineage |
 | 3 | Llama-3.2-3B | 3B | The architecture everyone copies (gated download) |
 
 **VRAM rule for ablation work:** hooks and activation caching roughly double
@@ -48,34 +48,37 @@ let you run dozens of experiments per hour.
 
 1. **Head ablation grid** — zero-ablate every attention head in GPT-2, one
    at a time; rank heads by damage. First surprise: most don't matter.
-2. **Logit lens** — apply final-layer unembedding to intermediate layers;
-   watch predictions resolve layer by layer.
+2. **Logit lens** (nostalgebraist, 2020) — apply final-layer unembedding to
+   intermediate layers; watch predictions resolve layer by layer.
 3. **Induction heads** — feed repeated text (A B ... A), find the head that
    completes B. Reproduce the Olsson et al. result in miniature.
 4. **Checkpoint diffing** — same prompt through Pythia-410M at checkpoint 0
    vs final; patch activations from one into the other; localize what
    training added.
-5. **Activation patching (causal)** — corrupt a prompt, restore activations
-   from the clean run, map which components carry the signal.
-6. **Feature browsing** — explore real, trained sparse-autoencoder features
-   on production models at [Neuronpedia](https://neuronpedia.org/) before
-   training your own.
+5. **Activation patching (causal; Geiger et al. 2021, Meng et al. 2022)** —
+   corrupt a prompt, restore activations from the clean run, map which
+   components carry the signal.
+6. **Feature browsing** — explore trained sparse-autoencoder features on
+   production models (Gemma, Llama, Qwen, OLMo and more) at
+   [Neuronpedia](https://neuronpedia.org/) before training your own.
 
 ---
 
 ## Tools
 
 - **TransformerLens** (TransformerLensOrg) — hooks, ablation, patching; the
-  standard mech-interp library: https://github.com/TransformerLensOrg/TransformerLens
+  standard mech-interp library. (v4+ loads models via `TransformerBridge`;
+  older tutorials may show the legacy `HookedTransformer` API):
+  https://github.com/TransformerLensOrg/TransformerLens
 - **nnsight** (NDIF team) — same spirit, remote-GPU friendly for big models: https://github.com/ndif-team/nnsight
-- **SAELens** — training sparse autoencoders (later in the series): https://github.com/jbloomAus/SAELens
+- **SAELens** — training sparse autoencoders (later in the series): https://github.com/decoderesearch/SAELens
 
 ---
 
 ## Reading list (canonical, in order)
 
 1. **Olah et al. (2020) — "Zoom In: An Introduction to Circuits"** — the
-   founding manifesto: https://transformer-circuits.pub/2020/interpretability-in-the-wild/index.html
+   founding manifesto: https://transformer-circuits.pub/2020/circuits/zoom-in/index.html
 2. **Elhage et al. (2021) — "A Mathematical Framework for Transformer
    Circuits"** — residStream-as-communication, QK/OV decomposition:
    https://transformer-circuits.pub/2021/framework/index.html
@@ -87,10 +90,13 @@ let you run dozens of experiments per hour.
 5. **Elhage et al. (2022) — "Toy Models of Superposition"** — why models
    pack more features than neurons:
    https://transformer-circuits.pub/2022/toy_model/index.html
-6. **Templeton et al. (2024) — "Scaling Monosemanticity"** — SAE features
-   at production scale (Claude 3): https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
+6. **Bricken et al. (2023) — "Towards Monosemanticity"** — the founding
+   sparse-autoencoder paper: https://transformer-circuits.pub/2023/monosemantic-features/index.html
+7. **Templeton et al. (2024) — "Scaling Monosemanticity"** — SAE features
+   at production scale (Claude 3 Sonnet): https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html
 
-Papers 1–5 are the floor; paper 6 is where the field currently lives.
+Papers 1–5 are the floor; 6–7 are where SAE work lives; the current
+frontier (2025+) is attribution graphs / circuit tracing (Anthropic).
 
 ---
 
