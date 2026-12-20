@@ -303,10 +303,20 @@ Pick a differentiator and contribute. One deep skill beats shallow knowledge of 
 llm-mastery/
 ├── README.md          ← this file: the plan
 ├── LOG.md             ← weekly progress log (retros, results, curves)
+├── series/            ← side series (parallel tracks): interpretability, ...
 ├── notes/             ← phase notes, paper summaries
 ├── benchmarks/        ← llama-bench / vLLM / MAX results, your own tables
 └── projects/          ← from-scratch GPT, fine-tuned models, serving apps
 ```
+
+## Side Series
+
+Parallel tracks that run alongside the main phases when you want depth in a
+specialization:
+
+- **[Interpretability & Ablation Lab](series/interpretability.md)** — open
+  the black box: head ablations, induction heads, circuits, SAEs. The model
+  ladder (GPT-2 → Pythia → Qwen3 → OLMo-2) and six starter experiments.
 
 ## Progress
 
